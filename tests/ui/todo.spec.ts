@@ -60,13 +60,19 @@ test.describe('Todo app', () => {
     await expect(todo.todoItems).toHaveClass([/completed/, /completed/, /completed/]);
     await expect(todo.todoCount).toHaveText('0 items left');
   });
-  test('marks all todos as NOT completed', async () => {
+  test('uncompletes all todos after completing all', async () => {
     await todo.addTodo('A', 'B', 'C');
     await todo.completeAll();
     await todo.uncompleteAll();
     await expect(todo.todoItems).toHaveCount(3);
-  await expect(todo.todoItems.getByRole('checkbox', { checked: true })).toHaveCount(0);    
-  await expect(todo.todoCount).toHaveText('3 items left');
+    await expect(todo.todoItems.getByRole('checkbox', { checked: true })).toHaveCount(0);
+    await expect(todo.todoCount).toHaveText('3 items left');
+  });
+  test('keeps todos after reload', async ({ page }) => {
+    await todo.addTodo('A', 'B');
+    await todo.complete('A');
+    await page.reload();
+    await todo.expectTodos(['A', 'B']);
+    await expect(todo.todoItems).toHaveClass([/completed/, '']);
   });
 });
-

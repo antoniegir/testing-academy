@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { classifyStatus, isValidEmail, getComments, countByUser, UserFactory, type Comment } from '../../src/week1';
+import {
+  classifyStatus,
+  isValidEmail,
+  getComments,
+  countByUser,
+  UserFactory,
+  type Comment,
+} from '../../src/week1';
 
 // Self-check for src/week1.ts: don't edit this file, make it pass!
 

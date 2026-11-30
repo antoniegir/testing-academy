@@ -54,5 +54,11 @@ test.describe('Todo app', () => {
     await todo.editTodo('Add second item', 'Add first item');
     await todo.expectTodos(['Add first item']);
   });
+  test('marks all todos as complete', async () => {
+    await todo.addTodo('A', 'B', 'C');
+    await todo.toggleAll();
+    await expect(todo.todoItems).toHaveClass([/completed/, /completed/, /completed/]);
+    await expect(todo.todoCount).toHaveText('0 items left');
+  });
 });
 

@@ -10,6 +10,7 @@ export class TodoPage {
   readonly todoItems: Locator;
   readonly todoCount: Locator;
   readonly clearCompletedButton: Locator;
+  readonly toggleAllCheckbox: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -18,6 +19,7 @@ export class TodoPage {
     this.todoItems = page.getByTestId('todo-item');
     this.todoCount = page.getByTestId('todo-count');
     this.clearCompletedButton = page.getByRole('button', { name: 'Clear completed' });
+    this.toggleAllCheckbox = page.getByLabel('Mark all as complete');
   }
 
   async goto() {
@@ -58,5 +60,8 @@ export class TodoPage {
     const editBox = this.item(oldTitle).getByRole('textbox', { name: 'Edit' });
     await editBox.fill(newTitle);
     await editBox.press('Enter');
+  }
+  async toggleAll() {
+    await this.toggleAllCheckbox.check();
   }
 }

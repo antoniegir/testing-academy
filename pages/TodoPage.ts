@@ -61,7 +61,10 @@ export class TodoPage {
     await editBox.fill(newTitle);
     await editBox.press('Enter');
   }
-  async toggleAll() {
+  async completeAll() {
     await this.toggleAllCheckbox.check();
+  }
+  async uncompleteAll() {
+    await this.toggleAllCheckbox.uncheck();
   }
 }

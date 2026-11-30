@@ -49,4 +49,10 @@ test.describe('Todo app', () => {
       await todo.expectTodos([title.trim()]);
     });
   }
+  test('edits a todo', async () => {
+    await todo.addTodo('Add second item');
+    await todo.editTodo('Add second item', 'Add first item');
+    await todo.expectTodos(['Add first item']);
+  });
 });
+

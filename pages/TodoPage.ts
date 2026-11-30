@@ -53,4 +53,10 @@ export class TodoPage {
   async expectTodos(titles: string[]) {
     await expect(this.todoItems).toHaveText(titles);
   }
+  async editTodo(oldTitle: string, newTitle: string) {
+    await this.item(oldTitle).dblclick();
+    const editBox = this.item(oldTitle).getByRole('textbox', { name: 'Edit' });
+    await editBox.fill(newTitle);
+    await editBox.press('Enter');
+  }
 }

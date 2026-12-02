@@ -45,7 +45,7 @@ Practice targets (public, no login): UI https://demo.playwright.dev/todomvc · A
 
 ## Progress
 - [x] **Phase 0**: TypeScript + Git basics (Week 1)
-- [ ] **Phase 1**: API testing + Playwright foundations (~3 weeks)
+- [x] **Phase 1**: API testing + Playwright foundations (~3 weeks)
 - [ ] **Phase 2**: Advanced TypeScript (~3 weeks)
 - [ ] **Phase 3**: Playwright framework architecture (~4 weeks)
 - [ ] **Phase 4**: Engineering standards (~2 weeks)
@@ -94,7 +94,7 @@ Exercises:
 ### 1c. Playwright API tests + exploratory testing (week 4)
 1. Compare `tests/api/posts.spec.ts` with the Postman collection: same checks in code.
 2. API tests for `/users`: 10 users, each `email` valid.
-3. **Exploratory session** (45 min) on https://demo.playwright.dev/todomvc: write a short charter ("Explore editing with unusual input to find data loss"), notes, and **2 bug reports** in `docs/exploratory/`.
+3. *(deferred)* **Exploratory session** (45 min) on https://demo.playwright.dev/todomvc: write a short charter ("Explore editing with unusual input to find data loss"), notes, and **2 bug reports** in `docs/exploratory/`.
 
 ---
 

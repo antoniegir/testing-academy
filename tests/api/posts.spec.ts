@@ -1,16 +1,10 @@
 import { test, expect } from '@playwright/test';
-
+import type { Post } from '../../api/models';
 /**
  * REST API testing in Playwright: the same checks as postman/QA-Academy.postman_collection.json,
  * but in code, so they run in CI next to UI tests.
  * API under test: https://jsonplaceholder.typicode.com (fake API, writes are not persisted)
  */
-interface Post {
-  userId: number;
-  id: number;
-  title: string;
-  body: string;
-}
 
 test.describe('Posts API', () => {
   test('GET /posts returns a list of 100 posts', async ({ request }) => {

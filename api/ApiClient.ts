@@ -9,4 +9,11 @@ export class ApiClient {
     expect(res.headers()['content-type']).toContain('application/json');
     return (await res.json()) as T;
   }
+
+  async post<T>(path: string, data: unknown, expectedStatus = 201): Promise<T> {
+    const res = await this.request.post(path, { data });
+    expect(res.status(), `POST ${path}`).toBe(expectedStatus);
+    expect(res.headers()['content-type']).toContain('application/json');
+    return (await res.json()) as T;
+  }
 }

@@ -3,6 +3,8 @@ import { isValidEmail } from '../../src/week1';
 
 import type { User } from '../../api/models';
 import { ApiClient } from '../../api/ApiClient';
+import { UserSchema } from '../../api/schemas';
+import { z } from 'zod';
 
 test.describe('Users API', () => {
   test('GET /users returns a list of 10 users', async ({ request }) => {
@@ -31,5 +33,12 @@ test.describe('Users API', () => {
   test('GET /users/999 returns 404', async ({ request }) => {
     const api = new ApiClient(request);
     await api.get('/users/999', 404);
+  });
+
+  test('GET /users matches the User schema', async ({ request }) => {
+    const api = new ApiClient(request);
+    const data = await api.get<unknown>('/users');
+    const users = z.array(UserSchema).parse(data);
+    expect(users).toHaveLength(10);
   });
 });

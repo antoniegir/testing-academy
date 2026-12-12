@@ -1,30 +1,5 @@
-export interface Post {
-  userId: number;
-  id: number;
-  title: string;
-  body: string;
-}
+import type { z } from 'zod';
+import type { PostSchema, UserSchema } from './schemas';
 
-export interface User {
-  id: number;
-  name: string;
-  username: string;
-  email: string;
-  address: {
-    street: string;
-    suite: string;
-    city: string;
-    zipcode: string;
-    geo: {
-      lat: string;
-      lng: string;
-    };
-  };
-  phone: string;
-  website: string;
-  company: {
-    name: string;
-    catchPhrase: string;
-    bs: string;
-  };
-}
+export type Post = z.infer<typeof PostSchema>;
+export type User = z.infer<typeof UserSchema>;

@@ -1,4 +1,5 @@
 import { expect, type APIRequestContext } from '@playwright/test';
+import { z } from 'zod';
 
 export class ApiClient {
   constructor(private readonly request: APIRequestContext) {}
@@ -15,5 +16,10 @@ export class ApiClient {
     expect(res.status(), `POST ${path}`).toBe(expectedStatus);
     expect(res.headers()['content-type']).toContain('application/json');
     return (await res.json()) as T;
+  }
+
+  async getValid<T>(path: string, schema: z.ZodType<T>, expectedStatus = 200): Promise<T> {
+    const data = await this.get<unknown>(path, expectedStatus);
+    return schema.parse(data);
   }
 }

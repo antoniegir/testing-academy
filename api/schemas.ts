@@ -30,3 +30,7 @@ export const UserSchema = z.object({
     bs: z.string(),
   }),
 });
+
+export const PostsSchema = z.array(PostSchema);
+
+export const UsersSchema = z.array(UserSchema);

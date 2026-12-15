@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import type { Post } from '../../api/models';
 import { ApiClient } from '../../api/ApiClient';
+import { PostSchema, PostsSchema } from '../../api/schemas';
 
 /**
  * REST API testing in Playwright: the same checks as postman/QA-Academy.postman_collection.json,
@@ -11,21 +12,20 @@ import { ApiClient } from '../../api/ApiClient';
 test.describe('Posts API', () => {
   test('GET /posts returns a list of 100 posts', async ({ request }) => {
     const api = new ApiClient(request);
-    const posts = await api.get<Post[]>('/posts');
+    const posts = await api.getValid('/posts', PostsSchema);
     expect(posts).toHaveLength(100);
   });
 
   test('GET /posts/1 returns the correct schema', async ({ request }) => {
     const api = new ApiClient(request);
-    const post = await api.get<Post>('/posts/1');
+    const post = await api.getValid('/posts/1', PostSchema);
     expect(post).toMatchObject({ id: 1, userId: 1 });
-    expect(typeof post.title).toBe('string');
     expect(post.body.length).toBeGreaterThan(0);
   });
 
   test('GET with query params filters results', async ({ request }) => {
     const api = new ApiClient(request);
-    const posts = await api.get<Post[]>('/posts?userId=2');
+    const posts = await api.getValid('/posts?userId=2', PostsSchema);
     expect(posts.length).toBeGreaterThan(0);
     expect(posts.every((p) => p.userId === 2)).toBe(true);
   });

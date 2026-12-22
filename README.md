@@ -42,6 +42,17 @@ npx newman run postman/QA-Academy.postman_collection.json \
 
 The username and password are the demo credentials from the [Restful Booker docs](https://restful-booker.herokuapp.com/apidoc/index.html).
 
+## Defects found
+
+### Empty booking request returns 500 instead of 400
+
+- **API:** Restful Booker (public practice API)
+- **Steps:** send `POST /booking` with an empty JSON body (`{}`)
+- **Expected:** `400 Bad Request`
+- **Actual:** `500 Internal Server Error`
+- **Test:** "POST create booking NEGATIVE" in the [Postman collection](postman/QA-Academy.postman_collection.json). It asserts the expected 400 and is skipped until the bug is fixed.
+- **Details:** [pull request #1](https://github.com/antoniegir/testing-academy/pull/1)
+
 ## Apps under test
 
 - **UI:** [TodoMVC](https://demo.playwright.dev/todomvc)

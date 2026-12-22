@@ -1,5 +1,7 @@
 # Playwright + TypeScript Test Automation Portfolio
 
+[![CI](https://github.com/antoniegir/testing-academy/actions/workflows/ci.yml/badge.svg)](https://github.com/antoniegir/testing-academy/actions/workflows/ci.yml)
+
 UI and API tests against public demo apps, using Page Objects and a typed API client with response validation, plus a Postman/Newman collection.
 
 ## What's covered
@@ -27,6 +29,8 @@ npm test
 | `npm run report`    | Open the HTML report              |
 | `npm run typecheck` | Check types without running tests |
 
+Every pull request and every push to `main` runs the typecheck and all Playwright projects in [GitHub Actions](.github/workflows/ci.yml), and the HTML report is kept as a build artifact.
+
 Run the Postman collection from the command line:
 
 ```bash
@@ -46,6 +50,5 @@ The username and password are the demo credentials from the [Restful Booker docs
 
 ## Next
 
-- GitHub Actions
 - ESLint
 - Docker
